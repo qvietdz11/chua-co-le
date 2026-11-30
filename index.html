@@ -61,15 +61,24 @@ dialog::backdrop{background:rgba(10,5,2,.6)}.sh{padding:0 0 calc(20px + env(safe
 .mp .mt{flex:1;min-width:0}.mp b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .bar{height:5px;margin-top:6px;background:rgba(128,128,128,.4)}
 .mp button{border:0;background:var(--gold);color:#2a1f16;width:38px;height:38px;border-radius:50%;font-size:1rem;cursor:pointer}
 .tb{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.tb button{flex:1;border:0;background:none;color:var(--mut);font:500 .7rem "Be Vietnam Pro",sans-serif;cursor:pointer;padding:4px}.tb button span{display:block;font-size:1.3rem}.tb button.on{color:var(--acc)}
+.tb button{flex:1;border:0;background:none;color:var(--mut);font:500 .64rem "Be Vietnam Pro",sans-serif;cursor:pointer;padding:4px}.tb button span{display:block;font-size:1.2rem}.tb button.on{color:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.facts div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 2px;text-align:center}.facts b{display:block;font:700 1.05rem "Playfair Display",Georgia,serif;color:var(--acc)}.facts span{font-size:.68rem;color:var(--mut)}.viz{margin:16px 0;text-align:center}.viz svg{width:100%;max-width:340px}.tlx{list-style:none;margin:16px 0 0;padding:0 0 0 14px;border-left:2px solid var(--gold)}.tlx li{margin:0 0 14px;padding-left:12px;position:relative}.tlx li::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--acc)}.tlx b{display:block;color:var(--acc)}
 .fest{margin:18px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--acc),#6e2a10);color:#fff;border-radius:20px;padding:18px 20px;cursor:pointer}.fest h2{font-size:1.5rem;margin:2px 0;color:#fff}.fest p{margin:0;font-size:.85rem;opacity:.92}.fest span{font-size:2.6rem}
+.lang{position:absolute;top:14px;right:14px;z-index:2;border:0;border-radius:99px;padding:7px 14px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);color:#fff;font:600 .8rem "Be Vietnam Pro",sans-serif;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:.85rem;z-index:40}
+.pts{font-size:1rem}.pts b{font:700 2.4rem "Playfair Display",Georgia,serif;color:var(--acc)}
+.rw{display:flex;gap:12px;align-items:center;justify-content:space-between}.rw .btn{margin:0;flex:none}.btn[disabled]{opacity:.4;cursor:default}
+.code{font:700 1.3rem monospace;letter-spacing:.1em;color:var(--acc);margin:6px 0}.ev{cursor:pointer}.ev b{display:block;margin-top:6px}
+.arbox{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2b3d4a,#52715f);aspect-ratio:10/11}
+.arbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.arbox #arh{position:absolute;inset:0}
+.arbox canvas{display:block;width:100%!important;height:100%!important}
+.arinfo{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:.85rem}
 @media print{.tb,.mp,.noprint{display:none!important}}
 </style>
 </head>
 <body>
 <section id="t-home">
- <div class="hero" id="hero"><div class="in">
+ <div class="hero" id="hero"><button class="lang" id="lang" aria-label="Language">🌐 EN</button><div class="in">
   <div class="kick">QR TOUR · TRỰC NINH, NAM ĐỊNH</div><h1>Chùa Cổ Lễ</h1>
   <p>Thần Quang tự – hành trình qua di tích, cảnh sắc, ẩm thực và văn hóa, với thuyết minh tiếng Việt ngay trên điện thoại của bạn.</p>
   <div class="pills"><span>🎧 Thuyết minh</span><span>🗺 Bản đồ chỉ đường</span><span>📍 Quét QR tại điểm</span></div>
@@ -78,6 +87,7 @@ dialog::backdrop{background:rgba(10,5,2,.6)}.sh{padding:0 0 calc(20px + env(safe
  <div class="w">
   <div class="fest" id="fest" role="button" tabindex="0"><div><div class="kick" style="color:#f6d98f">LỄ HỘI TRUYỀN THỐNG</div><h2>Hội Cổ Lễ</h2><p>12–16 tháng 9 âm lịch hằng năm · tưởng niệm Đức Thánh Tổ Nguyễn Minh Không</p></div><span>🎎</span></div>
   <div class="sec"><h2>Khám phá</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+  <div class="sec"><h2>Sự kiện</h2><div id="evs"></div></div>
   <div class="sec"><h2>Món nên thử</h2><div class="hs" id="dishes"></div></div>
   <div class="sec"><div class="card"><h3>Khi vào chùa</h3><ul><li>Mặc trang phục kín đáo, lịch sự.</li><li>Nói khẽ, đi nhẹ ở khu điện thờ.</li><li>Xin phép trước khi chụp ảnh nơi thờ tự.</li><li>Giữ gìn vệ sinh chung của khuôn viên.</li></ul></div></div>
  </div>
@@ -89,7 +99,10 @@ dialog::backdrop{background:rgba(10,5,2,.6)}.sh{padding:0 0 calc(20px + env(safe
 <section id="t-tour" class="hide"><div class="w"><div class="sec"><h2>Hành trình gợi ý</h2>
  <div class="card"><div class="mut" id="prog"></div><div class="bar" style="margin:8px 0"><i id="progb"></i></div><button class="btn" id="go2">▶ Bắt đầu / tiếp tục</button></div>
  <ol class="tl" id="tl"></ol></div></div></section>
-<section id="t-more" class="hide"><div class="w"><div class="sec"><h2>Cài đặt giọng đọc</h2>
+<section id="t-ar" class="hide"><div class="w"><div class="sec" id="arc"></div></div></section>
+<section id="t-gift" class="hide"><div class="w"><div class="sec" id="gc"></div></div></section>
+<section id="t-more" class="hide"><div class="w"><div class="sec"><h2>Ngôn ngữ / Language</h2><div class="card"><button class="btn ol" id="lang2">🌐 English</button></div>
+ <h2 style="margin-top:20px">Cài đặt giọng đọc</h2>
  <div class="card">Giọng đọc <select id="voiceSel"></select><div style="margin-top:10px">Tốc độ <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.95"> &nbsp; Âm vực <input type="range" id="pitch" min="0.6" max="1.4" step="0.05" value="1"></div>
  <div class="mut" id="vmsg" style="margin-top:8px"></div><button class="btn ol" id="test" style="margin-top:10px">🔊 Nghe thử</button></div>
  <h2 style="margin-top:20px">Nguồn tư liệu</h2><div class="card mut">Nội dung được tổng hợp và diễn đạt lại từ tư liệu báo chí (Kiến Thức, Báo Đại Đoàn Kết, Báo Văn hóa, Báo Pháp luật Việt Nam…) cùng thông tin do người biên soạn cung cấp. Một số chi tiết có thể khác nhau giữa các nguồn.</div>
@@ -98,6 +111,7 @@ dialog::backdrop{background:rgba(10,5,2,.6)}.sh{padding:0 0 calc(20px + env(safe
  <div class="qg" id="qg"></div></div></div></section>
 
 <div class="mp hide" id="mp"><div class="mt"><b id="mpt"></b><div class="bar"><i id="mpb"></i></div></div><button id="mpp" aria-label="Tạm dừng">⏸</button><button id="mps" aria-label="Dừng">✕</button></div>
+<div class="toast hide" id="toast"></div>
 <nav class="tb" id="tb"></nav>
 <dialog id="dlg"><div class="sh" id="sh"></div></dialog>
 <div class="lb hide" id="lb"><img alt=""></div>
@@ -146,16 +160,101 @@ nt:["Đông khách nhất vào ngày chính hội 14/9 âm lịch, nên đi sớ
 const COVER={"san-hoi":"s59","khuon-vien":"k58","khu-am-thuc":"m48","cong-tam-quan":"gate1","thap-cuu-pham":"tower3","gac-chuong":"bell1","cau-cuon":"bridge1","chua-trinh":"trinh1"};
 const TOUR=["cong-tam-quan","thap-cuu-pham","cau-cuon","chua-trinh","gac-chuong"];
 const DISHES=[["🍜","Phở bò Nam Định","Nước dùng ngọt thanh, thịt bò mềm."],["🥢","Nem nắm Giao Thủy","Nem chua đặc trưng, ăn kèm rau thơm."],["🦎","Gỏi nhệch Giao Thủy","Đặc sản vùng ven biển."],["🍬","Kẹo sìu châu","Kẹo lạc, mè truyền thống, hợp làm quà."],["🥟","Bánh xíu páo","Bánh nhân thịt, nấm, trứng cút."]];
-const TABS=[["home","🏛","Khám phá"],["map","🗺","Bản đồ"],["tour","🎧","Hành trình"],["more","⚙️","Thêm"]];
+const TABS=[["home","🏛","Khám phá"],["map","🗺","Bản đồ"],["tour","🎧","Hành trình"],["ar","🥽","AR"],["gift","🎁","Ưu đãi"],["more","⚙️","Thêm"]];
 const HUB=200,$=s=>document.querySelector(s),byId=id=>POIS.find(p=>p.id===id)||(id==="hoi-co-le"?FEST:null);
 let S={start:"cong-tam-quan",cur:null,rate:.95,pitch:1,voice:"",filter:"all",seen:new Set()};
 try{S.seen=new Set(JSON.parse(localStorage.getItem("cole-seen")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("cole-seen",JSON.stringify([...S.seen]))}catch(e){}};
 const cover=p=>COVER[p.id]?IMGS[COVER[p.id]]:null;
 
+/* ===== ngôn ngữ, điểm thưởng, sự kiện ===== */
+let LANG="vi";try{LANG=localStorage.getItem("cole-lang")||"vi"}catch(e){}
+const tx=(v,e)=>LANG==="en"?e:v,EN={};
+const tr=q=>LANG==="en"&&EN[q]?EN[q]:q;
+Object.assign(EN,{
+"QR TOUR · TRỰC NINH, NAM ĐỊNH":"QR TOUR · TRUC NINH, NAM DINH","Chùa Cổ Lễ":"Co Le Pagoda",
+"Thần Quang tự – hành trình qua di tích, cảnh sắc, ẩm thực và văn hóa, với thuyết minh tiếng Việt ngay trên điện thoại của bạn.":"Than Quang Tu – a journey through heritage, scenery, food and culture, with an audio guide on your own phone.",
+"🎧 Thuyết minh":"🎧 Audio guide","🗺 Bản đồ chỉ đường":"🗺 Directions map","📍 Quét QR tại điểm":"📍 Scan QR on site",
+"▶ Bắt đầu hành trình":"▶ Start the journey","Xem bản đồ":"View map","LỄ HỘI TRUYỀN THỐNG":"TRADITIONAL FESTIVAL","Hội Cổ Lễ":"Co Le Festival",
+"12–16 tháng 9 âm lịch hằng năm · tưởng niệm Đức Thánh Tổ Nguyễn Minh Không":"12th–16th of the 9th lunar month every year · in memory of Holy Patriarch Nguyen Minh Khong",
+"Khám phá":"Explore","Sự kiện":"Events","Món nên thử":"Dishes to try","Khi vào chùa":"When visiting the pagoda",
+"Mặc trang phục kín đáo, lịch sự.":"Dress modestly and respectfully.","Nói khẽ, đi nhẹ ở khu điện thờ.":"Speak softly and walk gently in worship areas.",
+"Xin phép trước khi chụp ảnh nơi thờ tự.":"Ask permission before taking photos in places of worship.","Giữ gìn vệ sinh chung của khuôn viên.":"Keep the grounds clean.",
+"Tất cả":"All","Di tích":"Heritage","Danh lam":"Scenic spots","Ẩm thực":"Food","Văn hóa":"Culture","Tiện ích":"Services",
+"Bản đồ khuôn viên":"Grounds map","📍 Bạn đang ở:":"📍 You are at:",
+"Chạm vào điểm bất kỳ để xem giới thiệu và chỉ đường. Quét QR tại điểm nào, điểm đó thành vị trí xuất phát.":"Tap any stop for details and directions. Scanning a QR code at a stop makes it your starting point.",
+"▲ PHÍA TRONG":"▲ INSIDE","Sơ đồ minh họa, không theo tỷ lệ thực.":"Illustrative map, not to scale.",
+"Hành trình gợi ý":"Suggested journey","▶ Bắt đầu / tiếp tục":"▶ Start / continue",
+"Cài đặt giọng đọc":"Voice settings","Giọng đọc":"Voice","Tốc độ":"Speed","Âm vực":"Pitch","🔊 Nghe thử":"🔊 Test voice",
+"Nguồn tư liệu":"Sources",
+"Nội dung được tổng hợp và diễn đạt lại từ tư liệu báo chí (Kiến Thức, Báo Đại Đoàn Kết, Báo Văn hóa, Báo Pháp luật Việt Nam…) cùng thông tin do người biên soạn cung cấp. Một số chi tiết có thể khác nhau giữa các nguồn.":"Content is compiled and paraphrased from press sources (Kien Thuc, Dai Doan Ket, Van Hoa, Vietnam Law newspapers…) plus information supplied by the editor. Some details may differ between sources.",
+"Mã QR các điểm":"QR codes for each stop","Dành cho ban quản lý: in từng mã và đặt tại điểm tương ứng.":"For managers: print each code and place it at its stop.",
+"Hiện mã QR":"Show QR codes","🖨 In":"🖨 Print",
+"Bản đồ":"Map","Hành trình":"Journey","Thêm":"More","Ưu đãi":"Rewards",
+"🔊 Nghe thuyết minh":"🔊 Listen to the guide","🧭 Chỉ đường":"🧭 Directions","Đánh dấu đã ghé":"Mark as visited","✓ Đã ghé":"✓ Visited",
+"← Chặng trước":"← Previous stop","Chặng kế tiếp →":"Next stop →","Lưu ý khi đi hội":"Festival tips","🎎 Tìm hiểu Hội Cổ Lễ":"🎎 About the Co Le Festival",
+"Minh họa tương quan kích thước giữa người và quả chuông, không theo tỷ lệ chính xác.":"Illustration comparing a person with the bell; not exactly to scale.",
+"🔊 Đọc hướng dẫn":"🔊 Read directions aloud"});
+const ENP={
+"cong-tam-quan":{n:"Pagoda entrance",m:"Entrance",s:"Starting point and timeline of Co Le Pagoda.",
+t:"Welcome to Co Le Pagoda, also called Than Quang Tu, in Co Le commune, Ninh Binh province (formerly Truc Ninh district, Nam Dinh province). It is a Buddhist pagoda famed for its distinctive architecture in the Thanh Nam region. From here, follow the main path: first the Nine-Grade Lotus Tower, then across Cuon Bridge to Trinh Pagoda, and on to the Bell Pond.",
+tlh:"Timeline of the pagoda",tl:[["12th century (by tradition)","National Master Nguyen Minh Khong founded the pagoda under King Ly Than Tong to worship the Buddha."],["Originally","The pagoda was built of wood in the traditional style and fell into ruin after centuries."],["1902","Monk Pham Quang Tuyen became abbot and had the pagoda redesigned and rebuilt in the Nhat Thoc Lau Dai style."],["1927","The Nine-Grade Lotus Tower was built."],["1936","Trinh Pagoda (Buddhist Association Hall) was built; Most Venerable Thich The Long had the great bell cast."],["1937","Khanh Quang Shrine and Linh Quang Tu Temple were built."]]},
+"thap-cuu-pham":{n:"Nine-Grade Lotus Tower",s:"Octagonal tower, 32 m tall, built in 1927.",f:[["32 m","Height"],["8 sides","Octagonal"],["1927","Year built"]],
+t:"Right in front of the pagoda stands the Nine-Grade Lotus Tower, one of the most distinctive structures in the complex. It is 32 metres tall, has eight sides, and was built in 1927. The name refers to the nine grades of lotus in Pure Land Buddhism, symbolising nine levels of rebirth; some sources add that the nine linked lotus tiers also stand for the nine heavens. The tower is richly decorated with dragons and relief motifs, and its base is mirrored in the water."},
+"cau-cuon":{n:"Cuon Bridge",s:"Brick bridge with dragon balustrades leading to Trinh Pagoda.",
+t:"Cuon Bridge is a brick-paved arched bridge that leads visitors across to Trinh Pagoda. Its red-brick deck is laid in a herringbone pattern, and both sides have balustrades moulded with curling dragons. From the bridge you can see straight ahead to the pagoda and enjoy the water on both sides."},
+"chua-trinh":{n:"Trinh Pagoda – Buddhist Association Hall",m:"Trinh Pagoda",s:"Built in 1936, with a strong Gothic influence.",f:[["1936","Year built"],["Gothic","Architectural influence"],["Quan Am","Thousand-armed statue"]],
+t:"At the end of Cuon Bridge stands Trinh Pagoda, also called the Buddhist Association Hall, built in 1936. It is a single-storey tiled-roof building with arched doors, carved window panels at the front and dragons on the roof ridge. Inside, the space carries a strong Gothic influence. The pagoda also houses a statue of the Thousand-Armed Avalokitesvara, regarded as an outstanding work of sculpture. Behind the pagoda lies a large pond."},
+"gac-chuong":{n:"Bell Pond – The Great Bell",m:"Bell Pond",s:"A 9-tonne bell cast in 1936, in the pond behind Trinh Pagoda.",f:[["9,000 kg","Weight"],["4.2 m","Height"],["2.2 m","Diameter"],["8 cm","Wall thickness"]],
+t:"Behind Trinh Pagoda is a large pond, and in the middle of it stands the famous great bell of Co Le Pagoda. The bell is 4.2 metres tall, 2.2 metres in diameter and 8 centimetres thick, and weighs 9,000 kilograms. It was cast in 1936 on the order of the Most Venerable Thich The Long and is introduced as the largest great bell in Vietnam. When it was finished, war and unrest and the lack of a sturdy frame led the monks and villagers to lower it into the pond to hide it from destruction or looting. It has stayed there ever since, a sacred and unusual feature of the pagoda. Today you can see the bell in the middle of the pond, set on a round brick base. Tradition says that if this bell were ever struck, its sound would carry across the whole region.",
+tlh:"The story of the bell",tl:[["1936","Most Venerable Thich The Long had the bell cast."],["Time of unrest","Without a sturdy frame, the monks and villagers lowered the bell into the pond to hide it."],["To this day","The bell remains in the pond."]]},
+"khuon-vien":{n:"Pagoda grounds",s:"Stone bridge, wooden corridor, exhibition area and old buildings.",
+t:"The grounds of Co Le Pagoda offer many places to stroll. Arched bridges cross the pond and link the areas of the pagoda. A wooden corridor hung with Buddhist flags and lanterns runs beside rows of carefully pruned bonsai. In one corner is an exhibition of ceramics, with carved vases and jars, next to a sign about the lotus. The building facades are decorated with dragons and curling clouds in fine relief, and the walls have many small openings. A vintage car with an information board is also displayed in the corridor. Please walk quietly, speak softly and keep the grounds clean."},
+"san-hoi":{n:"Festival ground & cultural space",m:"Festival ground",s:"Where the Co Le Pagoda festival takes place.",
+t:"This is the space for the activities of the Co Le Pagoda festival, held every year from the 12th to the 16th day of the 9th lunar month in memory of Holy Patriarch Nguyen Minh Khong. The festival has a solemn ceremonial part and folk activities such as palanquin processions, dry puppet performances to honour the Holy Patriarch, and traditional boi trai boat racing, drawing many visitors and local people. Near the festival ground stands a large white statue of Maitreya Buddha seated on a lotus, with a stone tablet in front introducing the Maitreya Buddha."},
+"khu-am-thuc":{n:"Food area & souvenirs",m:"Food area",s:"Nam Dinh specialties for visitors.",
+t:"The food area serves many Nam Dinh specialties, such as beef pho, nem nam (fermented pork rolls), Giao Thuy eel salad, xiu pao buns and siu chau candy. During the festival, snack, toy and souvenir stalls line the road leading to the pagoda. Enjoy them after your visit so you can pray at leisure."},
+"bai-xe":{n:"Free parking",m:"Parking",s:"Free parking along the Co Le Cultural House.",
+t:"The pagoda provides free parking for local people along the Co Le Cultural House. Please park here and walk to the pagoda; do not bring vehicles into the pagoda grounds."},
+"hoi-co-le":{n:"Co Le Pagoda Festival",f:[["12–16/9","Every year (lunar)"],["14/9","Main festival day"],["5 days","Festival length"],["Procession","Highlight ritual"]],
+t:"Every year, from the 12th to the 16th of the 9th lunar month, Co Le Pagoda holds its festival in memory of Holy Patriarch Nguyen Minh Khong, the Ly dynasty national master revered by the people. The 14th is the main festival day. The ceremonial part includes processions of the Holy Patriarch's palanquin, the Holy Mother's palanquin, the boat palanquin, the rice palanquin and palanquins of local clans, together with incense offerings, offerings to the Buddha and the Saint. The festival part features dry puppet performances to honour the Holy Patriarch, a unique folk art preserved here for generations, and boi trai boat racing. During the festival, come early, keep order and give way to the processions. Solar calendar dates change each year, so please check the organisers' announcements.",
+tlh:"Festival highlights",tl:[["Palanquin procession","The procession includes the palanquins of the Holy Patriarch, the Holy Mother, the boat, the rice, the Bat Cong, the hammock and local clans."],["Dry puppet performance for the Holy Patriarch","A traditional art using nine puppet heads with crying, laughing and scolding faces. Performers step to the rhythm while offering the puppet heads to welcome the Holy Patriarch."],["Incense, offerings to the Buddha and the Saint","The solemn ritual part, held by the pagoda, villagers and clans."],["Boi trai boat racing","A folk activity typical of the Co Le festival season."]],
+nt:["Busiest on the main day, the 14th of the 9th lunar month; arrive early and use the designated parking.","Give way to processions; do not push or block the palanquin route.","Dress modestly and keep quiet in worship areas.","Exact dates are announced by the organisers each year; one source says the festival starts on the 13th rather than the 12th."]}
+};
+const ENDISH=[["Nam Dinh beef pho","Sweet, clear broth and tender beef."],["Giao Thuy nem nam","Distinctive fermented pork roll, served with fresh herbs."],["Giao Thuy eel salad","A coastal specialty."],["Siu chau candy","Traditional peanut and sesame candy, good as a gift."],["Xiu pao buns","Buns filled with pork, mushroom and quail egg."]];
+DISHES.forEach((d,i)=>{EN[d[1]]=ENDISH[i][0];EN[d[2]]=ENDISH[i][1]});
+for(const id in ENP){const p=byId(id),e=ENP[id];["n","m","s","t","tlh"].forEach(k=>{if(e[k]&&p[k])EN[p[k]]=e[k]});if(p.m&&!e.m&&e.n)EN[p.m]=e.n;(e.tl||[]).forEach((r,i)=>{EN[p.tl[i][0]]=r[0];EN[p.tl[i][1]]=r[1]});(e.f||[]).forEach((r,i)=>{EN[p.f[i][0]]=r[0];EN[p.f[i][1]]=r[1]});(e.nt||[]).forEach((x,i)=>{EN[p.nt[i]]=x})}
+
+const ORIG=new WeakMap();
+function trNode(n){
+ const pt=n.parentNode;if(!pt||pt.tagName==="SCRIPT"||pt.tagName==="STYLE")return;
+ const o=ORIG.has(n)?ORIG.get(n):n.nodeValue,t=o.trim();if(!t)return;
+ let r=o;
+ if(LANG==="en"){if(pt.tagName==="FIGCAPTION"){const m=o.match(/\(ảnh: ([^)]+)\)/);r=m?"Photo: "+m[1]:""}else if(EN[t])r=o.replace(t,EN[t])}
+ if(r!==n.nodeValue){if(!ORIG.has(n))ORIG.set(n,o);n.nodeValue=r}
+}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n)}
+const obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){ORIG.delete(m.target);trNode(m.target)}else m.addedNodes.forEach(a=>{if(a.nodeType===3)trNode(a);else if(a.nodeType===1)walk(a)})}obs.takeRecords()});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+
+const PTS={visit:10,tour:20};
+const REWARDS=[
+{id:"b1",p:30,n:["Huy hiệu Người khám phá chùa Cổ Lễ","Co Le Explorer badge"],d:["Huy hiệu số để lưu và khoe với bạn bè.","A digital badge to keep and share."]},
+{id:"v1",p:60,n:["Phiếu ưu đãi đối tác (ví dụ)","Partner voucher (example)"],d:["Ví dụ minh họa: ban tổ chức thay bằng ưu đãi thật của gian hàng, dịch vụ đối tác.","Example only: organisers replace it with real offers from partner stalls and services."]},
+{id:"g1",p:100,n:["Quà lưu niệm (ví dụ)","Souvenir (example)"],d:["Ví dụ minh họa: nhận tại quầy thông tin khi xuất trình mã.","Example only: claim at the information desk by showing the code."]}];
+const EVENTS=[
+{n:["Lễ hội truyền thống chùa Cổ Lễ 2026","Co Le Pagoda Traditional Festival 2026"],d:["Khai mạc 22/10/2026 · 12–16/9 âm lịch · kỷ niệm 1118 năm Ngày sinh Đức Thánh Tổ Nguyễn Minh Không","Opened 22 Oct 2026 · 12th–16th of the 9th lunar month · marking 1,118 years since the birth of Holy Patriarch Nguyen Minh Khong"],a:"2026-10-21",b:"2026-10-25",o:"hoi-co-le"},
+{n:["Hội chùa Cổ Lễ hằng năm","Annual Co Le Festival"],d:["12–16 tháng 9 âm lịch mỗi năm · ngày chính hội 14/9","12th–16th of the 9th lunar month each year · main day the 14th"],o:"hoi-co-le"}];
+let RD=[];try{RD=JSON.parse(localStorage.getItem("cole-redeem")||"[]")}catch(e){}
+const earned=()=>POIS.filter(p=>S.seen.has(p.id)).length*PTS.visit+(TOUR.every(i=>S.seen.has(i))?PTS.tour:0),bal=()=>earned()-RD.reduce((a,r)=>a+r.p,0);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),2200)}
+function mark(id){if(S.seen.has(id))return;S.seen.add(id);save();toast("+"+PTS.visit+" "+tx("điểm","points"));renderAll()}
+let qd=false;function qd0(){}
+
+
 /* tabs */
 $("#tb").innerHTML=TABS.map(([k,i,l])=>`<button data-k="${k}"><span>${i}</span>${l}</button>`).join("");
-function tab(k){TABS.forEach(([t])=>$("#t-"+t).classList.toggle("hide",t!==k));document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));scrollTo(0,0)}
+function tab(k){TABS.forEach(([t])=>$("#t-"+t).classList.toggle("hide",t!==k));document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));scrollTo(0,0);if(k==="ar")arOpen();else arClose();if(k==="gift")renderGift()}
 $("#tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
 
 /* hero + khám phá */
@@ -191,17 +290,17 @@ function route(f,t){
  const c=pts.filter((p,i)=>i===0||p[0]!==pts[i-1][0]||p[1]!==pts[i-1][1]);
  $("#rg").innerHTML=`<polyline class="route" points="${c.map(p=>p.join(",")).join(" ")}"/>`;
  document.querySelectorAll(".poi").forEach(g=>g.classList.toggle("sel",g.dataset.id===t));
- const st=[],up=b.y<a.y;
- if(f===t)st.push("Bạn đang đứng ngay tại điểm này.");
+ const st=[],up=b.y<a.y,N=q=>tr(q.n);
+ if(f===t)st.push(tx("Bạn đang đứng ngay tại điểm này.","You are right at this stop."));
  else{
-  if(a.x!==HUB)st.push(`Từ ${a.n}, đi ra trục đường chính ở giữa khuôn viên.`);
-  if(a.y!==b.y)st.push(up?"Đi thẳng vào phía trong, hướng về tháp.":"Quay ra phía cổng chính, đi thẳng theo trục đường.");
-  if(b.x!==HUB)st.push(`Rẽ ${(up?b.x<HUB:b.x>HUB)?"trái":"phải"} theo lối nhỏ để tới ${b.n}.`);else st.push(`${b.n} nằm ngay trên trục chính.`);
-  st.push("Bạn đã tới nơi. Chạm vào điểm để xem giới thiệu.");
+  if(a.x!==HUB)st.push(tx(`Từ ${a.n}, đi ra trục đường chính ở giữa khuôn viên.`,`From ${N(a)}, head to the main path in the middle of the grounds.`));
+  if(a.y!==b.y)st.push(up?tx("Đi thẳng vào phía trong theo trục chính.","Walk straight inside along the main path."):tx("Quay ra phía cổng chính, đi thẳng theo trục đường.","Head back toward the main gate along the path."));
+  if(b.x!==HUB){const l=up?b.x<HUB:b.x>HUB;st.push(tx(`Rẽ ${l?"trái":"phải"} theo lối nhỏ để tới ${b.n}.`,`Turn ${l?"left":"right"} onto the side path to ${N(b)}.`))}else st.push(tx(`${b.n} nằm ngay trên trục chính.`,`${N(b)} is right on the main path.`));
+  st.push(tx("Bạn đã tới nơi. Chạm vào điểm để xem giới thiệu.","You have arrived. Tap the stop to read more."));
  }
  const el=$("#route");el.classList.remove("hide");
- el.innerHTML=`<h3>🧭 ${a.n} → ${b.n}</h3><ol class="st">${st.map(s=>`<li>${s}</li>`).join("")}</ol><button class="btn ol" id="sr">🔊 Đọc hướng dẫn</button>`;
- $("#sr").onclick=()=>speak(st.join(" "),"Hướng dẫn đường đi");
+ el.innerHTML=`<h3>🧭 ${N(a)} → ${N(b)}</h3><ol class="st">${st.map(s=>`<li>${s}</li>`).join("")}</ol><button class="btn ol" id="sr">🔊 Đọc hướng dẫn</button>`;
+ $("#sr").onclick=()=>speak(st.join(" "),tx("Hướng dẫn đường đi","Directions"));
 }
 $("#start").innerHTML=POIS.map(p=>`<option value="${p.id}">${p.n}</option>`).join("");
 $("#start").onchange=e=>{S.start=e.target.value;if(S.cur)route(S.start,S.cur)};
@@ -212,20 +311,20 @@ const extra=p=>(p.fest?`<button class="btn" id="fs" style="margin-top:14px">🎎
 /* chi tiết */
 function openPoi(id,auto,fromQR){
  const p=byId(id);if(!p)return;S.cur=id;
- if(fromQR&&p.x){S.start=id;$("#start").value=id;S.seen.add(id);save()}
+ if(fromQR&&p.x){S.start=id;$("#start").value=id;mark(id)}
  const ti=TOUR.indexOf(id),nx=ti>=0&&ti<TOUR.length-1?TOUR[ti+1]:null,pv=ti>0?TOUR[ti-1]:null;
  const media=p.g?`<div class="gal">${p.g.map(([k,c])=>`<figure><img src="${IMGS[k]}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join("")}</div>`:`<div class="ban">${p.i}</div>`;
- $("#sh").innerHTML=`<button class="x" id="cls" aria-label="Đóng">✕</button>${media}<div class="sb"><span class="tag">${CATS[p.c]}</span>${ti>=0?` <span class="mut">Chặng ${ti+1}/${TOUR.length}</span>`:""}<h2>${p.n}</h2>
+ $("#sh").innerHTML=`<button class="x" id="cls" aria-label="Đóng">✕</button>${media}<div class="sb"><span class="tag">${CATS[p.c]}</span>${ti>=0?` <span class="mut">${tx("Chặng","Stop")} ${ti+1}/${TOUR.length}</span>`:""}<h2>${p.n}</h2>
  <button class="btn" id="pl">🔊 Nghe thuyết minh</button>${p.x?`<button class="btn ol" id="gt">🧭 Chỉ đường</button><button class="btn ol" id="sn">${S.seen.has(id)?"✓ Đã ghé":"Đánh dấu đã ghé"}</button>`:""}
  ${facts(p)}<p class="tx">${p.t}</p>${extra(p)}${ti>=0?`<div>${pv?`<button class="btn ol" id="pv">← Chặng trước</button>`:""}${nx?`<button class="btn" id="nx">Chặng kế tiếp →</button>`:""}</div>`:""}</div>`;
  const d=$("#dlg");if(!d.open)d.showModal();d.scrollTop=0;$("#sh").scrollTop=0;
  $("#cls").onclick=()=>d.close();
- $("#pl").onclick=()=>speak(p.n+". "+p.t,p.n);
+ $("#pl").onclick=()=>{if(p.x)mark(id);speak(tr(p.n)+". "+tr(p.t),tr(p.n))};
  if(p.x)$("#gt").onclick=()=>{d.close();tab("map");route($("#start").value,id)};
- if(p.x)$("#sn").onclick=e=>{S.seen.has(id)?S.seen.delete(id):S.seen.add(id);save();e.target.textContent=S.seen.has(id)?"✓ Đã ghé":"Đánh dấu đã ghé";renderAll()};
+ if(p.x)$("#sn").onclick=e=>{if(S.seen.has(id)){S.seen.delete(id);save()}else mark(id);e.target.textContent=S.seen.has(id)?tx("✓ Đã ghé","✓ Visited"):tx("Đánh dấu đã ghé","Mark as visited");renderAll()};
  if(pv)$("#pv").onclick=()=>openPoi(pv,true);if(nx)$("#nx").onclick=()=>openPoi(nx,true);
  if(p.fest)$("#fs").onclick=()=>openPoi("hoi-co-le");
- if(auto&&p.x){S.seen.add(id);save();speak(p.n+". "+p.t,p.n);renderAll()}
+ if(auto&&p.x){mark(id);speak(tr(p.n)+". "+tr(p.t),tr(p.n));renderAll()}
  try{history.replaceState(null,"","#"+id)}catch(e){}
 }
 $("#sh").addEventListener("click",e=>{const i=e.target.closest(".gal img");if(i){$("#lb img").src=i.src;$("#lb").classList.remove("hide")}});
@@ -234,7 +333,7 @@ $("#lb").onclick=()=>$("#lb").classList.add("hide");
 /* hành trình */
 function renderTour(){
  const n=TOUR.filter(i=>S.seen.has(i)).length;
- $("#prog").textContent=`Bạn đã ghé ${n}/${TOUR.length} điểm trong hành trình`;$("#progb").style.width=n/TOUR.length*100+"%";
+ $("#prog").textContent=`${tx("Bạn đã ghé","You have visited")} ${n}/${TOUR.length} ${tx("điểm trong hành trình","stops on the journey")}`;$("#progb").style.width=n/TOUR.length*100+"%";
  $("#tl").innerHTML=TOUR.map((id,i)=>{const p=byId(id);return `<li data-id="${id}" class="${S.seen.has(id)?"done":""}"><div class="no">${S.seen.has(id)?"✓":i+1}</div><div><b>${p.n}</b><span class="mut">${p.s}</span></div></li>`}).join("");
 }
 $("#tl").onclick=e=>{const l=e.target.closest("li");if(l)openPoi(l.dataset.id)};
@@ -243,14 +342,14 @@ $("#fest").onclick=()=>openPoi("hoi-co-le");
 {const fe=$("#fest");fe.style.backgroundImage=`linear-gradient(90deg,rgba(60,20,8,.9),rgba(60,20,8,.4)),url(${IMGS.fest2})`;fe.style.backgroundSize="cover";fe.style.backgroundPosition="center"}$("#go").onclick=startTour;$("#go2").onclick=startTour;$("#gomap").onclick=()=>tab("map");
 
 /* giọng đọc */
-const vlist=()=>((window.speechSynthesis&&speechSynthesis.getVoices())||[]).filter(x=>/^vi/i.test(x.lang));
+const vlist=()=>((window.speechSynthesis&&speechSynthesis.getVoices())||[]).filter(x=>new RegExp("^"+(LANG==="en"?"en":"vi"),"i").test(x.lang));
 const voice=()=>{const l=vlist();return l.find(x=>x.name===S.voice)||l[0]||null};
-function fillVoices(){const s=$("#voiceSel"),l=vlist();if(!l.length){s.innerHTML="<option>Mặc định của thiết bị</option>";s.disabled=true;return}s.disabled=false;s.innerHTML=l.map(x=>`<option value="${x.name}">${x.name}</option>`).join("");s.value=(voice()||{}).name||""}
+function fillVoices(){const s=$("#voiceSel"),l=vlist();if(!l.length){s.innerHTML="<option>"+tx("Mặc định của thiết bị","Device default")+"</option>";s.disabled=true;return}s.disabled=false;s.innerHTML=l.map(x=>`<option value="${x.name}">${x.name}</option>`).join("");s.value=(voice()||{}).name||""}
 function speak(text,title){
- if(!("speechSynthesis" in window)){alert("Thiết bị chưa hỗ trợ giọng đọc.");return}
+ if(!("speechSynthesis" in window)){toast(tx("Thiết bị chưa hỗ trợ giọng đọc.","This device does not support speech."));return}
  speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang="vi-VN";u.rate=S.rate;u.pitch=S.pitch;
- const v=voice();if(v)u.voice=v;else $("#vmsg").textContent="Thiết bị chưa có giọng tiếng Việt; hãy cài giọng Tiếng Việt trong cài đặt hệ thống để nghe rõ hơn.";
+ const u=new SpeechSynthesisUtterance(text);u.lang=LANG==="en"?"en-US":"vi-VN";u.rate=S.rate;u.pitch=S.pitch;
+ const v=voice();if(v)u.voice=v;else $("#vmsg").textContent=tx("Thiết bị chưa có giọng tiếng Việt; hãy cài giọng Tiếng Việt trong cài đặt hệ thống để nghe rõ hơn.","No English voice found on this device; install one in system settings for better audio.");
  u.onboundary=e=>{$("#mpb").style.width=Math.min(100,e.charIndex/text.length*100)+"%"};
  u.onend=()=>{$("#mpb").style.width="100%";$("#mpp").textContent="▶"};
  $("#mpt").textContent="🎧 "+title;$("#mpb").style.width="0";$("#mpp").textContent="⏸";$("#mp").classList.remove("hide");
@@ -258,15 +357,15 @@ function speak(text,title){
 }
 const stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}$("#mp").classList.add("hide")};
 $("#mps").onclick=stopSpeak;
-$("#mpp").onclick=()=>{const s=speechSynthesis;if(s.speaking&&!s.paused){s.pause();$("#mpp").textContent="▶"}else if(s.paused){s.resume();$("#mpp").textContent="⏸"}else if(S.cur){const p=byId(S.cur);speak(p.n+". "+p.t,p.n)}};
+$("#mpp").onclick=()=>{const s=speechSynthesis;if(s.speaking&&!s.paused){s.pause();$("#mpp").textContent="▶"}else if(s.paused){s.resume();$("#mpp").textContent="⏸"}else if(S.cur){const p=byId(S.cur);speak(tr(p.n)+". "+tr(p.t),tr(p.n))}};
 $("#voiceSel").onchange=e=>{S.voice=e.target.value};$("#rate").oninput=e=>{S.rate=+e.target.value};$("#pitch").oninput=e=>{S.pitch=+e.target.value};
-$("#test").onclick=()=>speak("Chào mừng quý khách đến với chùa Cổ Lễ.","Nghe thử giọng đọc");
+$("#test").onclick=()=>speak(tx("Chào mừng quý khách đến với chùa Cổ Lễ.","Welcome to Co Le Pagoda."),tx("Nghe thử giọng đọc","Voice test"));
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=fillVoices;
 $("#dlg").addEventListener("close",()=>{});
 
 /* mã QR */
-const QRS=[...POIS,FEST];let qd=false;const base=()=>location.href.split("#")[0];
-$("#showqr").onclick=()=>{
+const QRS=[...POIS,FEST];const base=()=>location.href.split("#")[0];
+$("#showqr").onclick=()=>{qd0();
  $("#print").classList.remove("hide");if(qd)return;
  $("#qg").innerHTML=QRS.map(p=>`<div class="card"><b>${p.i} ${p.n}</b><div class="qb" id="qr-${p.id}"></div><span class="mut">${CATS[p.c]}</span></div>`).join("");
  if(typeof QRCode==="undefined"){$("#qg").innerHTML="<div class='card'>Không tải được thư viện QR. Vui lòng kiểm tra kết nối mạng.</div>";return}
@@ -274,9 +373,96 @@ $("#showqr").onclick=()=>{
 };
 $("#print").onclick=()=>{try{window.print()}catch(e){}};
 
+/* ===== sự kiện, quà, AR ===== */
+function renderEvents(){const now=new Date();$("#evs").innerHTML=EVENTS.map(e=>{let st=tx("Hằng năm","Annual");if(e.a){const A=new Date(e.a),B=new Date(e.b+"T23:59:59");st=now<A?tx("Sắp diễn ra","Upcoming"):now<=B?tx("Đang diễn ra","Happening now"):tx("Đã diễn ra","Past")}return `<div class="card ev" data-o="${e.o}"><span class="tag">${st}</span><b>${tx(e.n[0],e.n[1])}</b><div class="mut">${tx(e.d[0],e.d[1])}</div></div>`}).join("")+`<div class="mut">${tx("Lịch sự kiện có thể được cập nhật khi có thông báo mới.","The event schedule may be updated when new announcements are made.")}</div>`}
+$("#evs").onclick=e=>{const c=e.target.closest(".ev");if(c)openPoi(c.dataset.o)};
+function renderGift(){
+ const b=bal(),nx=REWARDS.find(r=>r.p>b);
+ $("#gc").innerHTML=`<h2>${tx("Điểm thưởng & ưu đãi","Points & rewards")}</h2>
+ <div class="card"><div class="pts"><b>${b}</b> ${tx("điểm","points")}</div><div class="bar" style="margin:10px 0"><i style="width:${nx?Math.min(100,b/nx.p*100):100}%"></i></div><div class="mut">${nx?tx(`Còn ${nx.p-b} điểm để đổi “${nx.n[0]}”`,`${nx.p-b} more points to redeem “${nx.n[1]}”`):tx("Bạn đủ điểm cho mọi phần quà!","You have enough points for every reward!")}</div></div>
+ <div class="card mut">${tx(`Cách tích điểm: +${PTS.visit} điểm cho mỗi điểm ghé thăm (quét QR tại điểm, hoặc bấm “Nghe thuyết minh”, “Đánh dấu đã ghé”); +${PTS.tour} điểm khi hoàn thành hành trình.`,`How to earn: +${PTS.visit} points for each stop you visit (scan its QR code, or tap “Listen to the guide” or “Mark as visited”); +${PTS.tour} points for completing the journey.`)}</div>
+ <h3>${tx("Đổi quà","Redeem")}</h3>`+REWARDS.map(r=>`<div class="card rw"><div><b>${tx(r.n[0],r.n[1])}</b><div class="mut">${tx(r.d[0],r.d[1])}</div></div><button class="btn" data-r="${r.id}" ${b>=r.p?"":"disabled"}>${r.p} ${tx("điểm","pts")}</button></div>`).join("")+
+ (RD.length?`<h3>${tx("Phiếu của bạn","Your vouchers")}</h3>`+RD.map(v=>`<div class="card"><b>${tx(v.n[0],v.n[1])}</b><div class="code">${v.c}</div><div class="mut">${tx("Xuất trình mã này tại quầy thông tin để nhận quà.","Show this code at the information desk to claim your reward.")}</div></div>`).join(""):"");
+}
+$("#gc").onclick=e=>{const r=REWARDS.find(x=>x.id===e.target.dataset.r);if(!r||bal()<r.p)return;RD.push({id:r.id,n:r.n,p:r.p,c:"CL-"+Math.random().toString(36).slice(2,8).toUpperCase()});try{localStorage.setItem("cole-redeem",JSON.stringify(RD))}catch(x){}renderGift();toast(tx("Đã đổi quà","Redeemed"))};
+
+const AR={model:"tower",sz:1,stream:null,raf:0};
+function arUI(){const m=AR.model;
+ $("#arc").innerHTML=`<h2>${tx("Trải nghiệm AR","AR experience")}</h2>
+ <div class="chips"><button data-m="tower" class="${m==="tower"?"on":""}">${tx("Tháp Cửu Phẩm Liên Hoa","Nine-Grade Lotus Tower")}</button><button data-m="bell" class="${m==="bell"?"on":""}">${tx("Đại hồng chung","The great bell")}</button></div>
+ <div class="arbox"><video id="arv" playsinline muted autoplay></video><div id="arh"></div><div class="arinfo" id="arinfo"></div></div>
+ <div style="margin-top:12px"><button class="btn" id="arcam">📷 ${tx("Bật camera (AR)","Turn on camera (AR)")}</button><button class="btn ol" id="arrs">↺ ${tx("Đặt lại","Reset")}</button><button class="btn ol" id="arsp">🔊 ${tx("Nghe thuyết minh","Listen")}</button></div>
+ <div class="mut" style="margin:6px 0">${tx("Kích thước","Size")} <input type="range" id="arsz" min=".5" max="1.6" step=".05" value="${AR.sz}"></div>
+ <p class="mut">${tx("Mô hình 3D mang tính minh họa theo số liệu đã biết, chưa phải bản dựng chính xác. Kéo để xoay; bật camera để đặt mô hình vào khung cảnh thật (cần cho phép camera).","The 3D model is an illustration based on known figures, not an exact reconstruction. Drag to rotate; turn on the camera to place the model in your surroundings (camera permission required).")}</p>`}
+function arInfo(){const e=$("#arinfo");if(e)e.textContent=AR.model==="tower"?tx("Tháp Cửu Phẩm Liên Hoa · cao 32 m · 8 mặt · dựng năm 1927","Nine-Grade Lotus Tower · 32 m tall · 8 sides · built 1927"):tx("Đại hồng chung · cao 4,2 m · đường kính 2,2 m · nặng 9.000 kg · đúc năm 1936","The great bell · 4.2 m tall · 2.2 m wide · 9,000 kg · cast 1936")}
+function loadThree(cb){if(window.THREE)return cb();const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";sc.onload=cb;sc.onerror=()=>{const e=$("#arinfo");if(e)e.textContent=tx("Không tải được thư viện 3D. Kiểm tra kết nối mạng.","Could not load the 3D library. Check your connection.")};document.head.appendChild(sc)}
+function arModel(){
+ const g=AR.g;while(g.children.length)g.remove(g.children[0]);
+ const M=(c,m)=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:m||0});
+ const water=new THREE.Mesh(new THREE.CircleGeometry(3,40),new THREE.MeshBasicMaterial({color:0x2f6f6b,transparent:true,opacity:.55}));water.rotation.x=-Math.PI/2;water.position.y=-.02;g.add(water);
+ if(AR.model==="tower"){
+  const stone=M(0x9a917f),roof=M(0x5a5246),base=M(0xcfc7b4),put=(m,y)=>{m.position.y=y;g.add(m)};
+  put(new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.9,.6,8),base),.3);put(new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.4,1.2,8),base),1.2);
+  let y=1.8;for(let i=0;i<9;i++){const r=1.15-i*.085;put(new THREE.Mesh(new THREE.CylinderGeometry(r*1.18,r*1.28,.1,8),roof),y);put(new THREE.Mesh(new THREE.CylinderGeometry(r*.92,r,.5,8),stone),y+.3);y+=.6}
+  put(new THREE.Mesh(new THREE.ConeGeometry(.28,.8,8),roof),y+.4);AR.h=y+.8;
+ }else{
+  const pts=[[1.1,0],[1.06,.3],[.95,1.5],[.8,3],[.6,3.8],[.25,4.1],[0,4.2]].map(([x,y])=>new THREE.Vector2(x,y));
+  const bell=new THREE.Mesh(new THREE.LatheGeometry(pts,32),new THREE.MeshStandardMaterial({color:0x4b4a40,roughness:.45,metalness:.6,side:THREE.DoubleSide}));bell.position.y=.2;g.add(bell);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.06,10,20),M(0x3c3b33,.5));ring.position.y=4.5;g.add(ring);
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.6,.2,24),M(0xa4573c)));AR.h=4.7;
+ }
+ AR.s=4.6/AR.h;AR.cam.position.set(0,AR.h*.45*AR.s+1,9);AR.cam.lookAt(0,AR.h*.45*AR.s,0);
+}
+function arInit(){
+ try{
+  const box=$("#arh").parentNode,W=box.clientWidth||340,H=Math.round(W*1.1);
+  if(!AR.r){
+   AR.r=new THREE.WebGLRenderer({alpha:true,antialias:true});AR.r.setPixelRatio(Math.min(2,devicePixelRatio));
+   AR.sc=new THREE.Scene();AR.cam=new THREE.PerspectiveCamera(40,W/H,.1,100);
+   AR.sc.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,8,5);AR.sc.add(dl);
+   AR.g=new THREE.Group();AR.sc.add(AR.g);AR.rx=0;AR.ry=.6;AR.auto=true;
+   const el=AR.r.domElement;let d=null;el.style.touchAction="none";
+   el.addEventListener("pointerdown",e=>{d=[e.clientX,e.clientY];AR.auto=false;el.setPointerCapture(e.pointerId)});
+   el.addEventListener("pointermove",e=>{if(!d)return;AR.ry+=(e.clientX-d[0])*.01;AR.rx=Math.max(-.6,Math.min(.6,AR.rx+(e.clientY-d[1])*.005));d=[e.clientX,e.clientY]});
+   el.addEventListener("pointerup",()=>{d=null});
+  }
+  AR.r.setSize(W,H);AR.cam.aspect=W/H;AR.cam.updateProjectionMatrix();$("#arh").appendChild(AR.r.domElement);
+  arModel();arInfo();cancelAnimationFrame(AR.raf);
+  const loop=()=>{if($("#t-ar").classList.contains("hide"))return;if(AR.auto)AR.ry+=.006;AR.g.rotation.y=AR.ry;AR.g.rotation.x=AR.rx;AR.g.scale.setScalar(AR.s*AR.sz);AR.r.render(AR.sc,AR.cam);AR.raf=requestAnimationFrame(loop)};loop();
+ }catch(e){const i=$("#arinfo");if(i)i.textContent=tx("Thiết bị không hỗ trợ đồ họa 3D (WebGL).","This device does not support 3D graphics (WebGL).")}
+}
+function arOpen(){arUI();loadThree(arInit)}
+function arStop(){if(AR.stream){AR.stream.getTracks().forEach(t=>t.stop());AR.stream=null}const v=$("#arv");if(v){v.srcObject=null;v.style.display="none"}const b=$("#arcam");if(b)b.textContent="📷 "+tx("Bật camera (AR)","Turn on camera (AR)")}
+function arClose(){arStop();cancelAnimationFrame(AR.raf)}
+async function arCam(){
+ if(AR.stream){arStop();return}
+ try{AR.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});const v=$("#arv");v.srcObject=AR.stream;v.style.display="block";$("#arcam").textContent="📷 "+tx("Tắt camera","Turn off camera")}
+ catch(e){$("#arinfo").textContent=tx("Không mở được camera (cần cho phép camera và truy cập qua https). Bạn vẫn xem được mô hình 3D.","Could not open the camera (permission and https required). You can still view the 3D model.")}
+}
+$("#arc").onclick=e=>{const t=e.target,m=t.dataset.m;
+ if(m){AR.model=m;arStop();arUI();if(AR.r){$("#arh").appendChild(AR.r.domElement);arModel();arInfo()}}
+ else if(t.id==="arcam")arCam();
+ else if(t.id==="arrs"){AR.ry=.6;AR.rx=0;AR.sz=1;AR.auto=true;$("#arsz").value=1}
+ else if(t.id==="arsp"){const p=byId(AR.model==="tower"?"thap-cuu-pham":"gac-chuong");speak(tr(p.n)+". "+tr(p.t),tr(p.n))}};
+$("#arc").addEventListener("input",e=>{if(e.target.id==="arsz")AR.sz=+e.target.value});
+
+function setLang(l){
+ LANG=l;try{localStorage.setItem("cole-lang",l)}catch(e){}
+ document.documentElement.lang=l;
+ $("#lang").textContent=l==="en"?"🌐 VI":"🌐 EN";$("#lang2").textContent=l==="en"?"🌐 Tiếng Việt":"🌐 English";
+ $("#start").innerHTML=POIS.map(p=>`<option value="${p.id}">${p.n}</option>`).join("");$("#start").value=S.start;
+ drawMap();renderAll();fillVoices();
+ if(!$("#route").classList.contains("hide")&&S.cur&&byId(S.cur).x)route(S.start,S.cur);
+ if($("#dlg").open&&S.cur)openPoi(S.cur);
+ if(!$("#t-ar").classList.contains("hide")){arUI();if(AR.r){$("#arh").appendChild(AR.r.domElement);arInfo()}}
+ if(qd){qd=false;$("#showqr").click()}
+ walk(document.body);obs.takeRecords();
+}
+$("#lang").onclick=()=>setLang(LANG==="en"?"vi":"en");$("#lang2").onclick=()=>setLang(LANG==="en"?"vi":"en");
+
 /* khởi tạo */
-function renderAll(){renderHome();renderTour()}
-$("#start").value=S.start;fillVoices();drawMap();renderAll();tab("home");
+function renderAll(){renderHome();renderTour();renderGift();renderEvents()}
+$("#start").value=S.start;fillVoices();drawMap();renderAll();tab("home");setLang(LANG);
 function fromHash(){const id=location.hash.slice(1);if(byId(id))openPoi(id,false,true)}
 addEventListener("hashchange",()=>{if(!$("#dlg").open)fromHash()});fromHash();
 </script>
